@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aunt Uju Birthday Tribute Design System - Warm, Loving, Elegant */
+
+@layer base {
+  :root {
+    /* Warm Birthday Color Palette */
+    --background: 32 100% 98%;
+    --foreground: 25 25% 15%;
+
+    --card: 32 95% 96%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 32 95% 96%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Golden Primary */
+    --primary: 45 100% 51%;
+    --primary-foreground: 25 25% 15%;
+    --primary-glow: 45 100% 65%;
+
+    /* Soft Pink Secondary */
+    --secondary: 350 70% 88%;
+    --secondary-foreground: 25 25% 15%;
+
+    /* Warm Orange Accent */
+    --accent: 25 100% 70%;
+    --accent-foreground: 25 25% 15%;
+    --accent-soft: 25 60% 85%;
+
+    --muted: 32 60% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 32 30% 85%;
+    --input: 32 30% 90%;
+    --ring: 45 100% 51%;
+
+    --radius: 1rem;
+
+    /* Custom Birthday Theme Colors */
+    --gold: 45 100% 51%;
+    --gold-light: 45 100% 65%;
+    --gold-dark: 45 100% 35%;
+    --rose: 350 70% 75%;
+    --rose-light: 350 70% 88%;
+    --peach: 25 100% 70%;
+    --peach-light: 25 60% 85%;
+    --cream: 32 100% 95%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--peach)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--rose)), hsl(var(--rose-light)));
+    --gradient-background: linear-gradient(180deg, hsl(var(--cream)), hsl(32 80% 92%));
+    --gradient-glow: radial-gradient(circle, hsl(var(--gold-light) / 0.3), transparent 70%);
+    
+    /* Shadows & Effects */
+    --shadow-golden: 0 10px 30px -10px hsl(var(--gold) / 0.4);
+    --shadow-soft: 0 4px 20px -5px hsl(25 25% 15% / 0.1);
+    --glow-golden: 0 0 40px hsl(var(--gold-light) / 0.6);
+    
+    /* Animation Durations */
+    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Birthday Tribute Typography */
+  .tribute-title {
+    @apply font-serif text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: var(--shadow-golden);
+  }
+
+  .tribute-message {
+    @apply font-serif text-lg sm:text-xl md:text-2xl lg:text-3xl leading-relaxed;
+    color: hsl(var(--foreground));
+    text-shadow: var(--shadow-soft);
+  }
+
+  .tribute-subtitle {
+    @apply font-sans text-base sm:text-lg md:text-xl text-muted-foreground;
+  }
+
+  /* Golden Button Variants */
+  .btn-birthday {
+    @apply px-6 py-3 sm:px-8 sm:py-4 rounded-full font-medium text-base sm:text-lg;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-golden);
+    transition: var(--transition-smooth);
+    border: 2px solid transparent;
+  }
+
+  .btn-birthday:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-golden);
+    background: var(--gradient-primary);
+  }
+
+  .btn-birthday:disabled {
+    @apply opacity-50 cursor-not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Floating Hearts Animation */
+  .floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    animation: float-heart 8s linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-heart {
+    0% {
+      opacity: 0;
+      transform: translateY(100vh) scale(0);
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(90vh) scale(0.5);
+    }
+    90% {
+      opacity: 1;
+      transform: translateY(-10vh) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20vh) scale(0);
+    }
+  }
+
+  /* Sparkle Animation */
+  .sparkle {
+    position: absolute;
+    animation: sparkle 3s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Golden Border Animation */
+  .golden-border {
+    position: relative;
+    border: 3px solid transparent;
+    border-radius: var(--radius);
+    background: linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+                var(--gradient-primary) border-box;
+    animation: golden-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes golden-glow {
+    from {
+      box-shadow: var(--shadow-golden);
+    }
+    to {
+      box-shadow: var(--glow-golden);
+    }
+  }
+
+  /* Typewriter Effect */
+  .typewriter {
+    overflow: hidden;
+    border-right: 3px solid hsl(var(--gold));
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  @keyframes blink-caret {
+    from,
+    to {
+      border-color: transparent;
+    }
+    50% {
+      border-color: hsl(var(--gold));
+    }
+  }
+
+  /* Pulse Animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Fade Transitions */
+  .fade-enter {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .fade-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: var(--transition-smooth);
+  }
+
+  .fade-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-exit-active {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: var(--transition-smooth);
+  }
+
+  /* Photo Placeholder */
+  .photo-placeholder {
+    @apply relative min-h-80 rounded-xl;
+    border: 3px dashed hsl(var(--gold));
+    background: linear-gradient(45deg, 
+      hsl(var(--gold) / 0.1) 25%, 
+      transparent 25%, 
+      transparent 75%, 
+      hsl(var(--gold) / 0.1) 75%),
+      linear-gradient(45deg, 
+      hsl(var(--gold) / 0.1) 25%, 
+      transparent 25%, 
+      transparent 75%, 
+      hsl(var(--gold) / 0.1) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% {
+      background-position: 0 0, 10px 10px;
+    }
+    50% {
+      background-position: 10px 10px, 0 0;
+    }
+  }
+
+  /* Confetti Animation */
+  .confetti {
+    position: absolute;
+    animation: confetti-fall 3s linear infinite;
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-100vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* Float Animation */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Gradient Conic */
+  .bg-gradient-conic {
+    background: conic-gradient(var(--tw-gradient-stops));
+  }
+
+  /* Gradient Radial */
+  .bg-gradient-radial {
+    background: radial-gradient(var(--tw-gradient-stops));
+  }
+}
